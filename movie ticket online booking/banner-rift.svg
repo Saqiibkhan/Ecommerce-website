@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="480" viewBox="0 0 1440 480">
+  <defs>
+    <linearGradient id="bd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop stop-color="#ff4d6d" offset="0%"/>
+      <stop stop-color="#7cb7ff" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="480" fill="#0d0f19"/>
+  <rect x="40" y="40" width="1360" height="400" rx="34" fill="url(#bd)" opacity="0.22"/>
+  <path d="M140 180 1160 320 1000 420 240 320Z" fill="#ff4d6d" opacity="0.34"/>
+  <path d="M200 320 1100 420 960 520 300 440Z" fill="#7cb7ff" opacity="0.32"/>
+  <text x="120" y="360" fill="#fff" font-family="Inter,Arial" font-size="68" font-weight="700">The Rift Protocol</text>
+</svg>
+

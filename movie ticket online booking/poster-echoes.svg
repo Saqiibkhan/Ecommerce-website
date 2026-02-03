@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960">
+  <defs>
+    <linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop stop-color="#7cb7ff" offset="0%"/>
+      <stop stop-color="#3d2b72" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="960" rx="40" fill="#0b0f1a"/>
+  <rect x="34" y="36" width="572" height="888" rx="38" fill="url(#b)" opacity="0.28"/>
+  <path d="M80 260c120 40 320 0 360-120 60 80 30 300-120 340s-200 160-140 260c-70-30-140-150-100-290z" fill="#7cb7ff" opacity="0.3"/>
+  <text x="70" y="820" fill="#fff" font-family="Inter,Arial" font-size="60" font-weight="700">ECHOES</text>
+  <text x="70" y="880" fill="#d9e3ff" font-family="Inter,Arial" font-size="30" letter-spacing="2">OF TOMORROW</text>
+</svg>
+

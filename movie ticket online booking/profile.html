@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | CinemaVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><img src="logo.svg" alt="Logo"><span>CinemaVerse</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a class="active" href="profile.html">Profile</a>
+      </nav>
+      <div class="list">
+        <button id="cancelBooking" class="pill secondary">Cancel Booking</button>
+        <button id="themeToggle" class="pill secondary">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="layout section">
+      <form id="profileForm" class="form">
+        <h2>User Profile</h2>
+        <div class="field"><label>Name</label><input id="profileName" placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input id="profileEmail" type="email" placeholder="you@example.com"></div>
+        <button class="btn" type="submit">Save Profile</button>
+      </form>
+
+      <aside class="sidebar">
+        <h3>Booking Stats</h3>
+        <div id="profileStats" class="summary"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
+
+
+
+
+
+

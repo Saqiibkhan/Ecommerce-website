@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showtime | CinemaVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="showtime">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><img src="logo.svg" alt="Logo"><span>CinemaVerse</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movie-details.html">Details</a>
+        <a class="active" href="showtime.html">Showtimes</a>
+        <a href="seats.html">Seats</a>
+        <a href="my-bookings.html">My Bookings</a>
+      </nav>
+      <div class="list">
+        <button id="cancelBooking" class="pill secondary">Cancel Booking</button>
+        <button id="themeToggle" class="pill secondary">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="hero">
+        <div>
+          <p class="badge">Choose your slot</p>
+          <h1>Showtime Selection</h1>
+          <p>Select a date and showtime to continue.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <h2>Date</h2>
+      <div id="dateStrip" class="dates"></div>
+      <div class="divider"></div>
+      <h2>Showtimes</h2>
+      <div id="slotWrap" class="slots"></div>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="goSeats" class="pill">Continue to Seats</button>
+        <a class="pill secondary" href="movie-details.html">Back to Details</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
+

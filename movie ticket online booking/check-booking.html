@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Booking | CinemaVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="check-booking">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><img src="logo.svg" alt="Logo"><span>CinemaVerse</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a class="active" href="check-booking.html">Check Booking</a>
+      </nav>
+      <div class="list">
+        <button id="cancelBooking" class="pill secondary">Cancel Booking</button>
+        <button id="themeToggle" class="pill secondary">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Check Booking Status</h2>
+      <form id="statusForm" class="form" style="max-width:420px;">
+        <div class="field">
+          <label>Booking ID</label>
+          <input id="statusId" required placeholder="Enter your booking ID">
+        </div>
+        <button class="btn" type="submit">Check Status</button>
+      </form>
+      <div id="statusResult" style="margin-top:16px;"></div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
+
+
+
+
+
+
