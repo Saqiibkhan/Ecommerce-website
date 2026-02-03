@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinemaVerse | Movies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><img src="logo.svg" alt="Logo"><span>CinemaVerse</span></a>
+      <nav class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="movie-details.html">Details</a>
+        <a href="showtime.html">Showtimes</a>
+        <a href="seats.html">Seats</a>
+        <a href="my-bookings.html">My Bookings</a>
+      </nav>
+      <div class="list">
+        <button id="cancelBooking" class="pill secondary">Cancel Booking</button>
+        <button id="themeToggle" class="pill secondary">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Book the best seats in seconds</h1>
+        <p>Live seat selection, smooth UI, and instant booking history — all offline.</p>
+      </div>
+      <div class="two-col">
+        <input id="searchInput" class="field-input" placeholder="Search movies...">
+        <select id="categorySelect" class="field-input">
+          <option>All</option>
+          <option>Action</option>
+          <option>Thriller</option>
+          <option>Drama</option>
+          <option>Sci-Fi</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Now Showing</h2>
+      <div id="movieGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Details | CinemaVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="details">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><img src="logo.svg" alt="Logo"><span>CinemaVerse</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a class="active" href="movie-details.html">Details</a>
+        <a href="showtime.html">Showtimes</a>
+        <a href="seats.html">Seats</a>
+        <a href="my-bookings.html">My Bookings</a>
+      </nav>
+      <div class="list">
+        <button id="cancelBooking" class="pill secondary">Cancel Booking</button>
+        <button id="themeToggle" class="pill secondary">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="details-hero section">
+      <div class="banner" id="detailBanner"></div>
+      <img id="detailPoster" class="cover" src="poster-aurora.svg" alt="Poster">
+      <div class="info">
+        <div class="badge">Immersive Experience</div>
+        <h1 id="detailTitle">Aurora City</h1>
+        <div class="meta" id="detailGenre">Sci-Fi • 2h</div>
+        <p id="detailDesc">A hacker and a pilot uncover a signal that can bend reality itself.</p>
+        <div class="meta"><div class="tag">Cast</div><div id="detailCast" class="list"></div></div>
+        <div class="meta"><div class="tag">Crew</div><div id="detailCrew" class="list"></div></div>
+        <div class="list">
+          <a class="pill secondary" href="showtime.html">Showtimes</a>
+          <button id="directSeats" class="pill">Continue to Seat Selection</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Date</h2>
+      <div id="dateStrip" class="dates"></div>
+    </section>
+
+    <section class="section">
+      <h2>Showtimes</h2>
+      <div id="slotWrap" class="slots"></div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+

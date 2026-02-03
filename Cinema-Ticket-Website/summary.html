@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Summary - CinemaVerse</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js"></script>
+  <script src="booking.js"></script>
+</head>
+<body data-page="summary">
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.svg" alt="CinemaVerse" width="40">
+        <span>CinemaVerse</span>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <button id="themeToggle">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="summary-section">
+        <h1>Booking Summary</h1>
+
+        <div class="movie-summary">
+          <div class="movie-poster">
+            <img id="sumPoster" src="" alt="Movie Poster">
+          </div>
+          <div class="movie-info">
+            <h2 id="sumTitle"></h2>
+            <div class="movie-banner" id="sumBanner"></div>
+            <div class="booking-details">
+              <p><strong>Date:</strong> <span id="sumDate"></span></p>
+              <p><strong>Time:</strong> <span id="sumTime"></span></p>
+              <p><strong>Seats:</strong> <span id="sumSeats"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-breakdown">
+          <h3>Price Breakdown</h3>
+          <div id="breakdown"></div>
+          <div class="total-row">
+            <span>Total</span>
+            <strong id="sumPrice"></strong>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="cancelBooking" class="secondary">Cancel Booking</button>
+          <button id="toPayment" class="primary">Proceed to Payment</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 CinemaVerse. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

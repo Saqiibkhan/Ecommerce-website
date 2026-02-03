@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960">
+  <defs>
+    <linearGradient id="d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop stop-color="#ff4d6d" offset="0%"/>
+      <stop stop-color="#7cb7ff" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="960" rx="40" fill="#0d0f19"/>
+  <rect x="30" y="38" width="580" height="884" rx="36" fill="url(#d)" opacity="0.24"/>
+  <path d="M80 200 540 360 460 520 140 420Z" fill="#ff4d6d" opacity="0.4"/>
+  <path d="M120 520 500 660 420 820 160 720Z" fill="#7cb7ff" opacity="0.35"/>
+  <text x="70" y="820" fill="#fff" font-family="Inter,Arial" font-size="60" font-weight="700">THE RIFT</text>
+  <text x="70" y="880" fill="#c6d8ff" font-family="Inter,Arial" font-size="30" letter-spacing="3">PROTOCOL</text>
+</svg>
+

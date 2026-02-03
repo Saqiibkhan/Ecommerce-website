@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Seats | CinemaVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="seats">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><img src="logo.svg" alt="Logo"><span>CinemaVerse</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movie-details.html">Details</a>
+        <a href="showtime.html">Showtimes</a>
+        <a class="active" href="seats.html">Seats</a>
+        <a href="my-bookings.html">My Bookings</a>
+      </nav>
+      <div class="list">
+        <button id="cancelBooking" class="pill secondary">Cancel Booking</button>
+        <button id="themeToggle" class="pill secondary">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <section class="section">
+        <div class="screen">Screen This Way</div>
+        <div id="seatWrap" class="seats"></div>
+        <div class="legend">
+          <span><span class="dot" style="background: var(--available)"></span>Available</span>
+          <span><span class="dot" style="background: var(--booked)"></span>Booked</span>
+          <span><span class="dot" style="background: var(--selected)"></span>Selected</span>
+          <span><span class="dot" style="background: var(--premium)"></span>Premium</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <h3>Booking Summary</h3>
+        <div class="summary">
+          <div class="summary-row"><span>Movie</span><strong id="miniMovie">—</strong></div>
+          <div class="summary-row"><span>Date</span><strong id="miniDate">—</strong></div>
+          <div class="summary-row"><span>Time</span><strong id="miniTime">—</strong></div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <p>Seats</p>
+          <div id="selectedList" class="list"></div>
+        </div>
+        <div class="summary-row">
+          <span>Total</span>
+          <strong id="totalPrice">$0.00</strong>
+        </div>
+        <button id="toSummary" class="btn">Proceed</button>
+        <a class="btn outline" href="showtime.html">Change showtime</a>
+      </aside>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="seats.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancel Booking | CinemaVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cancel-booking">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html"><img src="logo.svg" alt="Logo"><span>CinemaVerse</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a class="active" href="cancel-booking.html">Cancel Booking</a>
+      </nav>
+      <div class="list">
+        <button id="cancelBooking" class="pill secondary">Cancel Booking</button>
+        <button id="themeToggle" class="pill secondary">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Cancel a Booking</h2>
+      <form id="cancelForm" class="form" style="max-width:420px;">
+        <div class="field">
+          <label>Booking ID</label>
+          <input id="cancelId" required placeholder="Enter booking ID to cancel">
+        </div>
+        <button class="btn" type="submit">Cancel Booking</button>
+      </form>
+      <p class="muted">Cancelling will update status and release seats locally.</p>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
+
+
