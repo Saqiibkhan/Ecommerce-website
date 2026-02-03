@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="STRYDE™ — Premium multi-brand footwear. Nike, Adidas, Puma, New Balance. Authentic shoes, worldwide delivery." />
+  <title>STRYDE™ — Premium Footwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0a;
+      --gray: #171717;
+      --light: #fafafa;
+      --accent: #e63946;
+      --gold: #d4af37;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--light); color: var(--black); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+    
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.875rem 1.75rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; border: none; }
+    .btn-primary { background: var(--black); color: #fff; }
+    .btn-primary:hover { background: var(--gray); }
+    .btn-secondary { background: transparent; color: var(--black); border: 2px solid var(--black); }
+    .btn-secondary:hover { background: var(--black); color: #fff; }
+    
+    /* Header */
+    .header { position: sticky; top: 0; z-index: 100; background: var(--black); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; letter-spacing: 0.2em; }
+    .logo:hover { color: var(--gold); }
+    .nav { display: flex; gap: 2rem; }
+    .nav a { font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.2s; }
+    .nav a:hover { color: var(--gold); }
+    .header-actions { display: flex; align-items: center; gap: 1rem; }
+    .header-actions a, .header-actions button { padding: 0.5rem; color: #fff; background: none; border: none; cursor: pointer; font-size: 0.875rem; transition: color 0.2s; }
+    .header-actions a:hover, .header-actions button:hover { color: var(--gold); }
+    .cart-count { position: absolute; top: -4px; right: -4px; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .mobile-menu-btn { display: none; background: none; border: none; color: #fff; cursor: pointer; padding: 0.5rem; }
+    
+    /* Hero */
+    .hero { position: relative; min-height: 75vh; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--black); color: #fff; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1600') center/cover; opacity: 0.3; }
+    .hero-content { position: relative; z-index: 1; padding: 2rem; }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 12vw, 7rem); letter-spacing: 0.15em; margin-bottom: 0.5rem; }
+    .hero p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    
+    /* Section */
+    .section { padding: 4rem 0; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.25rem; letter-spacing: 0.15em; text-align: center; margin-bottom: 2.5rem; }
+    
+    /* Product Grid */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .product-card { background: #fff; overflow: hidden; transition: transform 0.2s; }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #f5f5f5; }
+    .product-info { padding: 1rem; }
+    .product-brand { font-size: 0.75rem; color: #666; text-transform: uppercase; font-weight: 500; }
+    .product-name { font-weight: 600; margin: 0.25rem 0; font-size: 1rem; }
+    .product-name:hover { color: var(--accent); }
+    .product-price { font-weight: 600; color: var(--black); }
+    
+    /* Promo Banner */
+    .promo-banner { background: var(--gray); color: #fff; padding: 3rem 1rem; text-align: center; }
+    .promo-banner h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .promo-banner p { opacity: 0.8; margin-bottom: 0.25rem; }
+    .promo-banner .code { color: var(--gold); font-weight: 600; }
+    
+    /* Testimonials */
+    .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .testimonial { background: #fff; padding: 1.5rem; border: 1px solid rgba(0,0,0,0.08); }
+    .testimonial-stars { color: var(--gold); margin-bottom: 0.75rem; }
+    .testimonial-text { color: #555; margin-bottom: 1rem; font-style: italic; }
+    .testimonial-author { font-weight: 600; }
+    
+    /* Newsletter */
+    .newsletter { background: var(--black); color: #fff; padding: 4rem 1rem; text-align: center; }
+    .newsletter h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .newsletter p { opacity: 0.7; margin-bottom: 1.5rem; }
+    .newsletter-form { display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+    .newsletter-form input { flex: 1; min-width: 200px; padding: 0.875rem 1rem; border: 1px solid rgba(255,255,255,0.2); background: var(--gray); color: #fff; font-size: 1rem; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+    
+    /* Footer */
+    .footer { background: var(--black); color: #fff; padding: 3rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .footer-col h4 { font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); margin-bottom: 1rem; font-size: 0.875rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a { color: rgba(255,255,255,0.8); font-size: 0.875rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.875rem; color: rgba(255,255,255,0.6); }
+    
+    /* Pages */
+    .page { display: none; }
+    .page.active { display: block; }
+    .page-header { background: var(--black); color: #fff; padding: 3rem 1rem; text-align: center; }
+    .page-header h1 { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 0.15em; }
+    .page-content { padding: 3rem 1rem; max-width: 800px; margin: 0 auto; }
+    .page-content p { margin-bottom: 1rem; color: #555; }
+    
+    /* Shop Page */
+    .shop-layout { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .shop-sidebar { width: 240px; flex-shrink: 0; }
+    .shop-main { flex: 1; min-width: 0; }
+    .filter-group { margin-bottom: 1.5rem; }
+    .filter-group label { display: block; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem; color: #555; }
+    .filter-group select, .filter-group input { width: 100%; padding: 0.625rem; border: 1px solid #ddd; font-size: 0.875rem; }
+    
+    /* Product Detail */
+    .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .product-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #f5f5f5; }
+    .product-detail-info h1 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em; margin: 0.5rem 0; }
+    .product-detail-brand { font-size: 0.875rem; color: #666; text-transform: uppercase; }
+    .product-detail-price { font-size: 1.5rem; font-weight: 600; margin: 0.5rem 0 1rem; }
+    .product-detail-desc { color: #555; margin-bottom: 1.5rem; }
+    .size-options, .color-options { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .size-btn, .color-btn { padding: 0.5rem 1rem; border: 2px solid #ddd; background: #fff; cursor: pointer; font-weight: 500; transition: all 0.2s; }
+    .size-btn:hover, .color-btn:hover, .size-btn.active, .color-btn.active { border-color: var(--black); background: var(--black); color: #fff; }
+    .add-to-cart-section { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .qty-select { padding: 0.75rem; border: 1px solid #ddd; width: 80px; }
+    
+    /* Cart */
+    .cart-empty { text-align: center; padding: 4rem 1rem; }
+    .cart-item { display: flex; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid #eee; align-items: center; }
+    .cart-item img { width: 100px; height: 100px; object-fit: cover; background: #f5f5f5; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 600; }
+    .cart-item-details { font-size: 0.875rem; color: #666; }
+    .cart-item-price { font-weight: 600; margin-right: 1rem; }
+    .cart-item-remove { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.875rem; }
+    .cart-summary { padding: 1.5rem 0; border-top: 2px solid var(--black); margin-top: 1rem; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .mobile-menu-btn { display: block; }
+      .mobile-menu { display: none; flex-direction: column; padding: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+      .mobile-menu.active { display: flex; }
+      .mobile-menu a { padding: 0.75rem 0; }
+      .product-detail { grid-template-columns: 1fr; }
+      .shop-sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" onclick="showPage('home')">STRYDE™</a>
+      <nav class="nav">
+        <a href="#" onclick="showPage('shop')">Shop</a>
+        <a href="#" onclick="showPage('shop', 'running')">Running</a>
+        <a href="#" onclick="showPage('shop', 'lifestyle')">Lifestyle</a>
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#" onclick="showPage('cart')" style="position:relative;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu container" id="mobile-menu">
+      <a href="#" onclick="showPage('shop'); toggleMobileMenu();">Shop</a>
+      <a href="#" onclick="showPage('shop', 'running'); toggleMobileMenu();">Running</a>
+      <a href="#" onclick="showPage('shop', 'lifestyle'); toggleMobileMenu();">Lifestyle</a>
+      <a href="#" onclick="showPage('about'); toggleMobileMenu();">About</a>
+      <a href="#" onclick="showPage('contact'); toggleMobileMenu();">Contact</a>
+      <a href="#" onclick="showPage('cart'); toggleMobileMenu();">Cart</a>
+    </nav>
+  </header>
+
+  <!-- Home Page -->
+  <div class="page active" id="page-home">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1>STRYDE™</h1>
+        <p>Premium multi-brand footwear. Nike, Adidas, Puma, New Balance. Authentic only.</p>
+        <a href="#" class="btn btn-primary" onclick="showPage('shop')">Shop Now</a>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Featured</h2>
+        <div class="product-grid" id="featured-products"></div>
+        <div style="text-align:center; margin-top:2rem;">
+          <a href="#" class="btn btn-secondary" onclick="showPage('shop')">View All</a>
+        </div>
+      </div>
+    </section>
+    
+    <section class="promo-banner">
+      <h2>Free Shipping</h2>
+      <p>On orders over $75. Free returns within 30 days.</p>
+      <p class="code">Use code WELCOME10 for 10% off your first order.</p>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">What People Say</h2>
+        <div class="testimonials">
+          <div class="testimonial">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Best place for authentic sneakers. Fast shipping and great selection."</p>
+            <div class="testimonial-author">Alex M.</div>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"STRYDE has become my go-to for running shoes. Quality and service are top."</p>
+            <div class="testimonial-author">Jordan K.</div>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Finally a store that only sells real products. Highly recommend."</p>
+            <div class="testimonial-author">Sam T.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="newsletter">
+      <h2>Stay in the loop</h2>
+      <p>New drops, exclusive offers, and restocks.</p>
+      <form class="newsletter-form" onsubmit="alert('Thanks for subscribing!'); return false;">
+        <input type="email" placeholder="Your email" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Shop Page -->
+  <div class="page" id="page-shop">
+    <div class="page-header">
+      <h1>Shop</h1>
+    </div>
+    <div class="section">
+      <div class="container shop-layout">
+        <aside class="shop-sidebar">
+          <div class="filter-group">
+            <label>Search</label>
+            <input type="text" id="filter-search" placeholder="Search..." oninput="filterProducts()" />
+          </div>
+          <div class="filter-group">
+            <label>Brand</label>
+            <select id="filter-brand" onchange="filterProducts()">
+              <option value="">All</option>
+              <option value="Nike">Nike</option>
+              <option value="Adidas">Adidas</option>
+              <option value="Puma">Puma</option>
+              <option value="New Balance">New Balance</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Category</label>
+            <select id="filter-category" onchange="filterProducts()">
+              <option value="">All</option>
+              <option value="running">Running</option>
+              <option value="lifestyle">Lifestyle</option>
+              <option value="basketball">Basketball</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Max Price</label>
+            <input type="number" id="filter-price" placeholder="200" oninput="filterProducts()" />
+          </div>
+          <button class="btn btn-secondary" onclick="clearFilters()" style="width:100%;">Clear Filters</button>
+        </aside>
+        <div class="shop-main">
+          <div class="product-grid" id="shop-products"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Page -->
+  <div class="page" id="page-product">
+    <div class="section">
+      <div class="container">
+        <div class="product-detail" id="product-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Page -->
+  <div class="page" id="page-cart">
+    <div class="page-header">
+      <h1>Cart</h1>
+    </div>
+    <div class="section">
+      <div class="container" style="max-width:800px;">
+        <div id="cart-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Page -->
+  <div class="page" id="page-about">
+    <div class="page-header">
+      <h1>About STRYDE</h1>
+    </div>
+    <div class="page-content">
+      <p>STRYDE is a premium multi-brand footwear retailer offering authentic shoes from Nike, Adidas, Puma, and New Balance. We believe in real products, real quality, and real service.</p>
+      <p>Our mission is to bring you the best selection of performance and lifestyle footwear with transparent pricing, fast shipping, and hassle-free returns. Every product we sell is 100% authentic and sourced from authorized channels.</p>
+      <p>Whether you run, train, or live in your kicks, STRYDE has you covered. Shop with confidence.</p>
+      <a href="#" class="btn btn-primary" onclick="showPage('shop')">Shop Now</a>
+    </div>
+  </div>
+
+  <!-- Contact Page -->
+  <div class="page" id="page-contact">
+    <div class="page-header">
+      <h1>Contact Us</h1>
+    </div>
+    <div class="page-content">
+      <p><strong>Email:</strong> support@stryde.com</p>
+      <p><strong>Hours:</strong> Monday – Friday, 9am – 6pm EST</p>
+      <form onsubmit="alert('Message sent! We will get back to you shortly.'); return false;" style="margin-top:2rem;">
+        <div class="filter-group"><label>Name</label><input type="text" required /></div>
+        <div class="filter-group"><label>Email</label><input type="email" required /></div>
+        <div class="filter-group"><label>Subject</label><input type="text" required /></div>
+        <div class="filter-group"><label>Message</label><textarea rows="5" style="width:100%;padding:0.625rem;border:1px solid #ddd;" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="logo" onclick="showPage('home')" style="font-size:1.5rem;">STRYDE™</a>
+          <p style="margin-top:0.75rem;font-size:0.875rem;opacity:0.7;">Premium multi-brand footwear. Authentic Nike, Adidas, Puma & New Balance.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('shop')">All Shoes</a></li>
+            <li><a href="#" onclick="showPage('shop', 'running')">Running</a></li>
+            <li><a href="#" onclick="showPage('shop', 'lifestyle')">Lifestyle</a></li>
+            <li><a href="#" onclick="showPage('shop', 'basketball')">Basketball</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('about')">About STRYDE</a></li>
+            <li><a href="mailto:support@stryde.com">support@stryde.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> STRYDE™. All rights reserved. Authentic products only.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Product Data
+    const products = [
+      { id: 1, slug: 'nike-air-zoom-pegasus-40', name: 'Nike Air Zoom Pegasus 40', brand: 'Nike', category: 'running', price: 130, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600', colors: ['Black/White', 'White/Red', 'Grey/Blue'], sizes: ['7', '8', '9', '10', '11', '12'], description: 'Your workhorse with wings. The Pegasus 40 returns with a responsive ride for every run. React foam and Zoom Air units deliver a smooth, springy feel.' },
+      { id: 2, slug: 'adidas-ultraboost-light', name: 'Adidas Ultraboost Light', brand: 'Adidas', category: 'running', price: 190, image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600', colors: ['Core Black', 'Cloud White', 'Legend Ink'], sizes: ['7', '8', '9', '10', '11'], description: 'Lighter than ever. Ultraboost Light features Lightboost cushioning for a responsive, energy-returning run.' },
+      { id: 3, slug: 'nike-air-force-1-07', name: "Nike Air Force 1 '07", brand: 'Nike', category: 'lifestyle', price: 110, image: 'https://images.unsplash.com/photo-1549298916-b41d114d2c34?w=600', colors: ['White', 'Black', 'University Blue'], sizes: ['7', '8', '9', '10', '11', '12'], description: 'The legend lives on. The AF1 keeps the classic look with a crisp leather upper and timeless style.' },
+      { id: 4, slug: 'puma-smash-v2-leather', name: 'Puma Smash V2 Leather', brand: 'Puma', category: 'lifestyle', price: 65, image: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=600', colors: ['Black', 'White', 'Peacoat'], sizes: ['7', '8', '9', '10', '11'], description: 'Classic low-profile design with full-grain leather upper. Everyday comfort and street-ready style.' },
+      { id: 5, slug: 'new-balance-574-core', name: 'New Balance 574 Core', brand: 'New Balance', category: 'lifestyle', price: 85, image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=600', colors: ['Grey', 'Navy', 'Black'], sizes: ['7', '8', '9', '10', '11', '12'], description: 'An icon since 1988. The 574 combines heritage style with ENCAP midsole technology.' },
+      { id: 6, slug: 'nike-air-max-90', name: 'Nike Air Max 90', brand: 'Nike', category: 'lifestyle', price: 130, image: 'https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=600', colors: ['White/Black', 'Black/White', 'Sail'], sizes: ['7', '8', '9', '10', '11'], description: 'Visible Air for full effect. The Air Max 90 stays true to its roots with iconic style.' },
+      { id: 7, slug: 'adidas-samba-og', name: 'Adidas Samba OG', brand: 'Adidas', category: 'lifestyle', price: 100, image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=600', colors: ['Black/White', 'White/Black'], sizes: ['7', '8', '9', '10', '11', '12'], description: 'The original indoor football icon. Leather upper, gum rubber outsole. A streetwear staple.' },
+      { id: 8, slug: 'puma-rs-x', name: 'Puma RS-X', brand: 'Puma', category: 'lifestyle', price: 120, image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600', colors: ['White/Black', 'Black/Red', 'Multi'], sizes: ['7', '8', '9', '10', '11'], description: 'Bold, chunky, and unapologetically retro. The RS-X brings 80s running heritage.' },
+      { id: 9, slug: 'new-balance-990v6', name: 'New Balance 990v6', brand: 'New Balance', category: 'running', price: 195, image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=600', colors: ['Grey', 'Black', 'Navy'], sizes: ['8', '9', '10', '11', '12'], description: 'Made in the USA. The 990v6 refines a legend with FuelCell cushioning.' },
+      { id: 10, slug: 'nike-lebron-xx', name: 'Nike LeBron XX', brand: 'Nike', category: 'basketball', price: 200, image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600', colors: ['Black/Red', 'White/Black', 'Purple'], sizes: ['8', '9', '10', '11', '12', '13'], description: 'Built for the next level. Max Air cushioning for explosive moves on the court.' },
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('stryde_cart') || '[]');
+
+    // Render Functions
+    function renderProducts(container, list) {
+      const el = document.getElementById(container);
+      el.innerHTML = list.map(p => `
+        <div class="product-card">
+          <a href="#" onclick="showProduct(${p.id})">
+            <img src="${p.image}" alt="${p.name}" />
+            <div class="product-info">
+              <div class="product-brand">${p.brand}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-price">$${p.price}</div>
+            </div>
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function renderCart() {
+      const el = document.getElementById('cart-content');
+      if (cart.length === 0) {
+        el.innerHTML = `<div class="cart-empty"><h2>Your cart is empty</h2><p style="color:#666;margin:1rem 0;">Add some kicks to get started.</p><a href="#" class="btn btn-primary" onclick="showPage('shop')">Shop Now</a></div>`;
+        return;
+      }
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      el.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-details">${item.brand} · ${item.size} / ${item.color} · Qty: ${item.qty}</div>
+          </div>
+          <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i})">Remove</button>
+        </div>
+      `).join('') + `
+        <div class="cart-summary">
+          <div class="cart-total"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="alert('Checkout coming soon!')">Proceed to Checkout</button>
+        </div>
+      `;
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    // Page Navigation
+    function showPage(page, category) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      window.scrollTo(0, 0);
+      if (page === 'shop') {
+        if (category) document.getElementById('filter-category').value = category;
+        filterProducts();
+      }
+      if (page === 'cart') renderCart();
+    }
+
+    function showProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('product-detail').innerHTML = `
+        <div class="product-gallery"><img src="${p.image}" alt="${p.name}" /></div>
+        <div class="product-detail-info">
+          <div class="product-detail-brand">${p.brand}</div>
+          <h1>${p.name}</h1>
+          <div class="product-detail-price">$${p.price}</div>
+          <p class="product-detail-desc">${p.description}</p>
+          <div><strong>Color</strong></div>
+          <div class="color-options">${p.colors.map((c, i) => `<button class="color-btn ${i === 0 ? 'active' : ''}" onclick="selectOption(this, 'color')">${c}</button>`).join('')}</div>
+          <div><strong>Size</strong></div>
+          <div class="size-options">${p.sizes.map((s, i) => `<button class="size-btn ${i === 0 ? 'active' : ''}" onclick="selectOption(this, 'size')">${s}</button>`).join('')}</div>
+          <div class="add-to-cart-section">
+            <select class="qty-select" id="qty-select"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            <button class="btn btn-primary" style="flex:1;" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      showPage('product');
+    }
+
+    function selectOption(el, type) {
+      el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Cart Functions
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const color = document.querySelector('.color-btn.active')?.textContent || p.colors[0];
+      const size = document.querySelector('.size-btn.active')?.textContent || p.sizes[0];
+      const qty = parseInt(document.getElementById('qty-select')?.value || '1');
+      const existing = cart.find(x => x.id === id && x.color === color && x.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: p.id, name: p.name, brand: p.brand, price: p.price, image: p.image, color, size, qty });
+      }
+      localStorage.setItem('stryde_cart', JSON.stringify(cart));
+      updateCartCount();
+      alert('Added to cart!');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('stryde_cart', JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+    }
+
+    // Filters
+    function filterProducts() {
+      const search = document.getElementById('filter-search').value.toLowerCase();
+      const brand = document.getElementById('filter-brand').value;
+      const category = document.getElementById('filter-category').value;
+      const maxPrice = parseFloat(document.getElementById('filter-price').value) || Infinity;
+      const filtered = products.filter(p => {
+        if (search && !p.name.toLowerCase().includes(search) && !p.brand.toLowerCase().includes(search)) return false;
+        if (brand && p.brand !== brand) return false;
+        if (category && p.category !== category) return false;
+        if (p.price > maxPrice) return false;
+        return true;
+      });
+      renderProducts('shop-products', filtered);
+    }
+
+    function clearFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-brand').value = '';
+      document.getElementById('filter-category').value = '';
+      document.getElementById('filter-price').value = '';
+      filterProducts();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('active');
+    }
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts('featured-products', products.slice(0, 4));
+    renderProducts('shop-products', products);
+    updateCartCount();
+  </script>
+</body>
+</html>
