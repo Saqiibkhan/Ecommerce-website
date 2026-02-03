@@ -26,6 +26,41 @@
 
   <main class="container">
     <section class="section">
+      <div class="hero">
+        <div>
+          <h1>My Bookings</h1>
+          <p>Manage your movie ticket bookings and book new shows.</p>
+        </div>
+        <a href="index.html" class="btn">Book New Movie</a>
+      </div>
+      <div class="divider"></div>
+      <h3>Quick Actions</h3>
+      <div class="quick-actions">
+        <a href="index.html" class="action-card">
+          <div class="action-icon">🎬</div>
+          <div class="action-text">
+            <h4>Book New Movie</h4>
+            <p>Browse and book tickets for new movies</p>
+          </div>
+        </a>
+        <a href="#bookingsList" class="action-card" onclick="document.getElementById('bookingSearch').focus()">
+          <div class="action-icon">🔍</div>
+          <div class="action-text">
+            <h4>Find Booking</h4>
+            <p>Search your booking history</p>
+          </div>
+        </a>
+        <div class="action-card" onclick="showRecentBookings()">
+          <div class="action-icon">📅</div>
+          <div class="action-text">
+            <h4>Recent Bookings</h4>
+            <p>View your latest bookings</p>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div id="bookingStats"></div>
+      <div class="divider"></div>
       <h2>Booking History</h2>
       <div class="two-col">
         <input id="bookingSearch" class="field-input" placeholder="Search by movie name">
@@ -39,7 +74,7 @@
           <option value="oldest">Oldest</option>
         </select>
       </div>
-      <div id="bookingList" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); margin-top:14px;"></div>
+      <div id="bookingsList" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); margin-top:14px;"></div>
     </section>
   </main>
 

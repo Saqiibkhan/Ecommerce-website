@@ -44,8 +44,43 @@ const movies = {
   }
 };
 
+// Generate movie cards for home page
+function generateMovieCards() {
+  const movieGrid = document.getElementById('movieGrid');
+  if (!movieGrid) return;
+
+  movieGrid.innerHTML = '';
+
+  Object.keys(movies).forEach(movieId => {
+    const movie = movies[movieId];
+    const movieCard = document.createElement('div');
+    movieCard.className = 'card movie-card';
+    movieCard.dataset.movie = movieId;
+    movieCard.innerHTML = `
+      <div class="movie-poster">
+        <img src="${movie.poster}" alt="${movie.title} Poster">
+      </div>
+      <div class="movie-info">
+        <h3>${movie.title}</h3>
+        <div class="movie-meta">
+          <span class="genre">${movie.genre}</span>
+          <span class="duration">${movie.duration}</span>
+        </div>
+        <p class="description">${movie.description}</p>
+      </div>
+    `;
+    movieGrid.appendChild(movieCard);
+  });
+}
+
 // Handle movie card clicks
 document.addEventListener('DOMContentLoaded', function() {
+  // Generate movie cards on home page
+  if (document.body.dataset.page === 'home') {
+    generateMovieCards();
+  }
+
+  // Add event listeners to movie cards (after they are generated)
   const movieCards = document.querySelectorAll('.movie-card');
   movieCards.forEach(card => {
     card.addEventListener('click', function() {
@@ -209,57 +244,7 @@ if (document.body.dataset.page === 'showtime') {
 
 // Load summary if on summary page
 if (document.body.dataset.page === 'summary') {
-  const selectedMovie = localStorage.getItem('selectedMovie');
-  const selectedSeats = JSON.parse(localStorage.getItem('selectedSeats') || '[]');
-  const selectedDate = localStorage.getItem('selectedDate');
-  const selectedTime = localStorage.getItem('selectedTime');
-
-  if (selectedMovie && movies[selectedMovie]) {
-    const movie = movies[selectedMovie];
-    document.getElementById('sumTitle').textContent = movie.title;
-    document.getElementById('sumPoster').src = movie.poster;
-    document.getElementById('sumBanner').style.backgroundImage = `url('${movie.banner}')`;
-  }
-
-  if (selectedDate) {
-    const date = new Date(selectedDate);
-    document.getElementById('sumDate').textContent = date.toLocaleDateString();
-  }
-
-  if (selectedTime) {
-    document.getElementById('sumTime').textContent = selectedTime;
-  }
-
-  document.getElementById('sumSeats').textContent = selectedSeats.join(', ');
-
-  // Breakdown
-  const breakdown = document.getElementById('breakdown');
-  const premiumRows = ['I', 'J'];
-  let total = 0;
-  const counts = { standard: 0, premium: 0 };
-
-  selectedSeats.forEach(seat => {
-    const row = seat.charAt(0);
-    const isPremium = premiumRows.includes(row);
-    counts[isPremium ? 'premium' : 'standard']++;
-    total += isPremium ? 15 : 10;
-  });
-
-  breakdown.innerHTML = '';
-  if (counts.standard > 0) {
-    breakdown.innerHTML += `<div class="summary-row"><span>Standard (${counts.standard})</span><strong>$${(counts.standard * 10).toFixed(2)}</strong></div>`;
-  }
-  if (counts.premium > 0) {
-    breakdown.innerHTML += `<div class="summary-row"><span>Premium (${counts.premium})</span><strong>$${(counts.premium * 15).toFixed(2)}</strong></div>`;
-  }
-
-  document.getElementById('sumPrice').textContent = `$${total.toFixed(2)}`;
-
-  // Proceed to payment
-  const toPaymentBtn = document.getElementById('toPayment');
-  toPaymentBtn.addEventListener('click', () => {
-    window.location.href = 'payment.html';
-  });
+  generateBookingSummary();
 }
 
 // Load confirmation if on confirmation page
