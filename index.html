@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PulseGear is a premium mobile accessories store for fast charging, audio, protection, and everyday carry essentials." />
+  <meta name="keywords" content="mobile accessories, wireless earbuds, power bank, phone cases, chargers, MagSafe accessories" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:title" content="PulseGear — Premium Mobile Accessories" />
+  <meta property="og:description" content="A polished, conversion-focused mobile accessories storefront with search, variants, cart, and checkout flow." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&auto=format&fit=crop&q=80" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>PulseGear — Premium Mobile Accessories</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="PulseGear home">
+        <img src="logo.svg" alt="" width="40" height="40" />
+        <span>PulseGear</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <a href="#collections">Collections</a>
+        <a href="#products">Products</a>
+        <a href="#why-us">Why us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-field">
+          <span class="sr-only">Search products</span>
+          <input id="searchInput" type="search" placeholder="Search accessories" />
+        </label>
+        <button class="cart-button" type="button" id="cartButton" aria-label="Open cart">
+          Cart
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Fast shipping • Premium quality • Everyday essentials</p>
+          <h1>Accessories that keep every device charged, protected, and ready.</h1>
+          <p class="hero-text">
+            PulseGear delivers curated mobile accessories for customers who expect
+            premium performance, clean design, and a smooth shopping experience.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#products">Shop best sellers</a>
+            <a class="button button-secondary" href="#checkout">Checkout setup</a>
+          </div>
+          <ul class="hero-stats" aria-label="Store highlights">
+            <li><strong>4.9★</strong><span>Customer rating</span></li>
+            <li><strong>24h</strong><span>Dispatch time</span></li>
+            <li><strong>30 days</strong><span>Easy returns</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-card">
+          <img
+            src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1200&auto=format&fit=crop&q=80"
+            alt="Modern mobile accessories arranged on a desk"
+          />
+          <div class="hero-card-badge">New season essentials</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-bar">
+      <div class="container trust-grid">
+        <div>
+          <strong>Free shipping</strong>
+          <span>On orders over $60</span>
+        </div>
+        <div>
+          <strong>Secure checkout</strong>
+          <span>Clear shipping and payment flow</span>
+        </div>
+        <div>
+          <strong>Variant options</strong>
+          <span>Colors, capacities, and finishes</span>
+        </div>
+        <div>
+          <strong>Search ready</strong>
+          <span>Find products instantly</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Collections</p>
+          <h2>Built around the accessories people buy most.</h2>
+        </div>
+        <div class="collection-grid">
+          <article class="collection-card">
+            <img src="https://images.unsplash.com/photo-1600080972464-8e5f35f63f34?w=900&auto=format&fit=crop&q=80" alt="Wireless earbuds collection" />
+            <div>
+              <h3>Audio</h3>
+              <p>Earbuds and headphones tuned for daily use.</p>
+            </div>
+          </article>
+          <article class="collection-card">
+            <img src="https://images.unsplash.com/photo-1583863788434-e58a36330b32?w=900&auto=format&fit=crop&q=80" alt="Charging accessories collection" />
+            <div>
+              <h3>Power</h3>
+              <p>Chargers, cables, and portable power solutions.</p>
+            </div>
+          </article>
+          <article class="collection-card">
+            <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=900&auto=format&fit=crop&q=80" alt="Phone protection accessories collection" />
+            <div>
+              <h3>Protection</h3>
+              <p>Cases, screen protectors, and camera guards.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="products">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">Products</p>
+            <h2>Featured products with search, variants, and quick add.</h2>
+          </div>
+          <div class="filter-row" aria-label="Product filters">
+            <button class="filter-chip is-active" data-filter="all" type="button">All</button>
+            <button class="filter-chip" data-filter="power" type="button">Power</button>
+            <button class="filter-chip" data-filter="audio" type="button">Audio</button>
+            <button class="filter-chip" data-filter="protection" type="button">Protection</button>
+            <button class="filter-chip" data-filter="mounts" type="button">Mounts</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Why PulseGear</p>
+          <h2>Professional storefront details that feel ready for launch.</h2>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <h3>Conversion-focused layout</h3>
+            <p>Strong hero, visible CTAs, trust signals, and a simple path to checkout.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Responsive everywhere</h3>
+            <p>Adaptive grids, mobile navigation, and touch-friendly components for smaller screens.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>SEO-ready structure</h3>
+            <p>Titles, descriptions, alt text, and semantic sections that support discoverability.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="checkout">
+      <div class="container checkout-grid">
+        <div>
+          <p class="eyebrow">Checkout setup</p>
+          <h2>Simulated checkout flow with shipping and payment details.</h2>
+          <p class="muted">
+            Add items to your cart, review quantities and variants, then complete a launch-ready
+            checkout form.
+          </p>
+        </div>
+
+        <form class="checkout-card" id="checkoutForm">
+          <div class="field-grid">
+            <label>
+              Full name
+              <input name="name" type="text" placeholder="Ayesha Khan" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" placeholder="ayesha@email.com" required />
+            </label>
+          </div>
+          <label>
+            Shipping address
+            <textarea name="address" rows="3" placeholder="Street, city, ZIP code" required></textarea>
+          </label>
+          <div class="field-grid">
+            <label>
+              Payment method
+              <select name="payment" required>
+                <option>Credit / Debit card</option>
+                <option>Cash on delivery</option>
+                <option>Bank transfer</option>
+              </select>
+            </label>
+            <label>
+              Delivery speed
+              <select name="delivery" required>
+                <option>Standard shipping</option>
+                <option>Express shipping</option>
+              </select>
+            </label>
+          </div>
+          <button class="button button-primary button-full" type="submit">Place order</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <form class="contact-card" id="contactForm">
+          <p class="eyebrow">Contact form</p>
+          <h2>Need help choosing the right accessory?</h2>
+          <label>
+            Name
+            <input name="name" type="text" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" placeholder="Tell us what device you use." required></textarea>
+          </label>
+          <button class="button button-secondary" type="submit">Send message</button>
+        </form>
+
+        <aside class="newsletter-card">
+          <p class="eyebrow">Newsletter subscription</p>
+          <h2>Get launches, offers, and accessory tips.</h2>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" name="email" placeholder="Email address" required />
+            <button class="button button-primary" type="submit">Subscribe</button>
+          </form>
+          <p class="muted">No spam. Just product drops and practical updates.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand-footer">
+          <img src="logo.svg" alt="" width="36" height="36" />
+          <span>PulseGear</span>
+        </div>
+        <p>Premium mobile accessories designed for modern devices and fast-moving customers.</p>
+      </div>
+      <div>
+        <h3>Store</h3>
+        <a href="#collections">Collections</a>
+        <a href="#products">Products</a>
+        <a href="#checkout">Checkout</a>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <a href="#contact">Contact</a>
+        <a href="#why-us">Shipping policy</a>
+        <a href="#why-us">Returns</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>SEO-friendly titles, meta tags, image alt text, and clean semantic structure included.</p>
+      <p>© 2026 PulseGear. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-header">
+        <h2 id="cartTitle">Your cart</h2>
+        <button type="button" class="icon-button" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div><span>Shipping</span><strong id="shippingCost">$0.00</strong></div>
+        <div><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      </div>
+      <button class="button button-primary button-full" id="checkoutButton" type="button">Proceed to checkout</button>
+    </div>
+  </div>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <button type="button" class="icon-button modal-close" id="closeModal" aria-label="Close product details">×</button>
+      <div class="modal-grid">
+        <img id="modalImage" alt="" />
+        <div>
+          <p class="eyebrow" id="modalCategory"></p>
+          <h2 id="productModalTitle"></h2>
+          <p id="modalDescription" class="muted"></p>
+          <div class="price-row">
+            <strong id="modalPrice"></strong>
+            <span id="modalRating"></span>
+          </div>
+
+          <div class="variant-block">
+            <label>
+              Color
+              <select id="variantColor"></select>
+            </label>
+            <label id="capacityWrap">
+              Variant
+              <select id="variantCapacity"></select>
+            </label>
+          </div>
+
+          <label>
+            Quantity
+            <input id="variantQty" type="number" min="1" value="1" />
+          </label>
+
+          <button class="button button-primary button-full" id="addToCartButton" type="button">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "PulseGear",
+      "description": "Premium mobile accessories storefront",
+      "url": "https://example.com"
+    }
+  </script>
+</body>
+</html>
